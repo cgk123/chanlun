@@ -52,6 +52,29 @@ vn.py项目两岁啦，感谢社区一直以来的热情支持，没有你们就
 
 
 ---
+### 快速开始（现代环境）
+
+本分支已提供一个可直接运行的简化示例，基于Python 3且不依赖第三方库：
+
+- 环境要求：Python 3.8 及以上
+- 运行方式：
+  - 在项目根目录执行：
+
+```
+python3 run_demo.py
+```
+
+- 可选：传入运行秒数（默认5秒）：
+
+```
+python3 run_demo.py 10
+```
+
+该示例使用线程版事件引擎 EventEngine2（无需Qt），会每秒打印一次时间戳。
+
+如需查看原始的完整平台（vn.trader等），请参考下方历史的 Quick Start 说明（基于 Windows + Python 2.7 + PyQt4 等老旧依赖）。
+
+---
 ### Quick Start
 
 对于大部分用户来说，无需自行编译API接口，可以直接使用vn.trader进行交易和策略开发：
@@ -144,32 +167,32 @@ vn.py使用github托管其源代码，贡献代码使用github的PR(Pull Request
 ### vn.py项目结构
 
 1. 丰富的Python交易和数据API接口，基本覆盖了国内外所有常规交易品种（股票、期货、期权、外汇、外盘、比特币），具体包括：
-	
-	* CTP（vn.ctp）
-	
-	* 飞马（vn.femas）
-	
-	* LTS（vn.lts）
-	
-	* 金仕达黄金（vn.ksgold）
-	
-	* 金仕达期权（vn.ksotp）
-	
-	* 飞鼠（vn.sgit）
+    
+    * CTP（vn.ctp）
+    
+    * 飞马（vn.femas）
+    
+    * LTS（vn.lts）
+    
+    * 金仕达黄金（vn.ksgold）
+    
+    * 金仕达期权（vn.ksotp）
+    
+    * 飞鼠（vn.sgit）
 
-	* 飞创（vn.xspeed）
+    * 飞创（vn.xspeed）
 
-	* QDP（vn.qdp）
-	
-	* OANDA（vn.oanda）
+    * QDP（vn.qdp）
+    
+    * OANDA（vn.oanda）
 
-	* OKCOIN比特币（vn.okcoin）
+    * OKCOIN比特币（vn.okcoin）
 
-	* 上海直达期货（vn.shzd）
+    * 上海直达期货（vn.shzd）
 
-	* Interactive Brokers（vn.ib目前在开发中）
-	
-	* 通联数据（vn.datayes）
+    * Interactive Brokers（vn.ib目前在开发中）
+    
+    * 通联数据（vn.datayes）
 
 2. 简洁易用的事件驱动引擎（vn.event），作为事件驱动型交易程序的核心
 
@@ -178,12 +201,12 @@ vn.py使用github托管其源代码，贡献代码使用github的PR(Pull Request
 3. 针对如何使用API和事件驱动引擎开发交易程序的示例（vn.demo）
 
 4. 开箱即用的实盘交易平台vn.trader（相比之下vn.demo仅建议学习用），整合了多种交易接口，并针对具体策略算法和功能开发提供了简洁易用的API，功能应用举例：
-	
-	* 同时登录多个交易接口，在一套界面上监控多种市场的行情和多种资产账户的资金、持仓、委托、成交情况
-	
-	* 支持跨市场套利（CTP期货和LTS证券）、境内外套利（CTP期货和IB外盘）、多市场数据整合实时预测走势（CTP的股指期货数据、IB的外盘A50数据、Wind的行业指数数据）等策略应用
-	
-	* CTA策略引擎模块，在保持易用性的同时，允许用户针对CTA类策略运行过程中委托的报撤行为进行细粒度控制（降低交易滑点、实现高频策略）
+    
+    * 同时登录多个交易接口，在一套界面上监控多种市场的行情和多种资产账户的资金、持仓、委托、成交情况
+    
+    * 支持跨市场套利（CTP期货和LTS证券）、境内外套利（CTP期货和IB外盘）、多市场数据整合实时预测走势（CTP的股指期货数据、IB的外盘A50数据、Wind的行业指数数据）等策略应用
+    
+    * CTA策略引擎模块，在保持易用性的同时，允许用户针对CTA类策略运行过程中委托的报撤行为进行细粒度控制（降低交易滑点、实现高频策略）
 
 5. [官网](http://vnpy.org)和[知乎专栏](http://zhuanlan.zhihu.com/vn-py)，内容目前主要是《Python量化交易平台开发教程系列》，以及vn.py项目进展的更新
 
