@@ -1,16 +1,33 @@
 # encoding: UTF-8
 
 # 系统模块
-from Queue import Queue, Empty
+try:
+    from queue import Queue, Empty  # Python 3
+except ImportError:
+    from Queue import Queue, Empty  # Python 2 fallback
 from threading import Thread
 from time import sleep
 from collections import defaultdict
 
-# 第三方模块
-from PyQt4.QtCore import QTimer
+# 第三方模块（可选）
+_QT_AVAILABLE = False
+QTimer = None
+try:
+    from PyQt5.QtCore import QTimer  # Prefer PyQt5 if available
+    _QT_AVAILABLE = True
+except Exception:
+    try:
+        from PyQt4.QtCore import QTimer
+        _QT_AVAILABLE = True
+    except Exception:
+        QTimer = None  # Qt not available
 
 # 自己开发的模块
-from eventType import *
+try:
+    from eventType import *
+except Exception:
+    # Fallback: minimal constant to avoid import error when used standalone
+    EVENT_TIMER = 'eTimer'
 
 
 ########################################################################
@@ -63,6 +80,8 @@ class EventEngine(object):
         self.__thread = Thread(target = self.__run)
         
         # 计时器，用于触发计时器事件
+        if QTimer is None:
+            raise ImportError("Qt is not available. Please install PyQt5/PyQt4 or use EventEngine2 instead.")
         self.__timer = QTimer()
         self.__timer.timeout.connect(self.__onTimer)
         
@@ -333,24 +352,25 @@ class Event:
 
 #----------------------------------------------------------------------
 def test():
-    """测试函数"""
-    import sys
+    """测试函数（无Qt依赖）"""
+    import time
     from datetime import datetime
-    from PyQt4.QtCore import QCoreApplication
-    
+
     def simpletest(event):
-        print u'处理每秒触发的计时器事件：%s' % str(datetime.now())
-    
-    app = QCoreApplication(sys.argv)
-    
+        print('处理每秒触发的计时器事件：%s' % str(datetime.now()))
+
     ee = EventEngine2()
-    #ee.register(EVENT_TIMER, simpletest)
     ee.registerGeneralHandler(simpletest)
     ee.start()
-    
-    app.exec_()
-    
-    
+
+    try:
+        time.sleep(5)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        ee.stop()
+
+
 # 直接运行脚本可以进行测试
 if __name__ == '__main__':
     test()
